@@ -80,7 +80,7 @@ docker run --rm \
   -e CB_PASSWORD \
   -e TELEMETRY_DATA_COLLECTOR_URI \
   -v "./last_polling:/app/last_polling" \
-  ghcr.io/canarybit/cb-inspector-attestations-connector:latest
+  828663219473.dkr.ecr.eu-north-1.amazonaws.com/production/cb-inspector-attestations-connector:latest
 ```
 
 ## Example
@@ -169,7 +169,7 @@ In this example we use FluentBit and Grafana as telemetry data collector and mon
         -e CB_PASSWORD \
         -e TELEMETRY_DATA_COLLECTOR_URI \
         -v "./last_polling:/app/last_polling" \
-        ghcr.io/canarybit/cb-inspector-attestations-connector:latest
+        828663219473.dkr.ecr.eu-north-1.amazonaws.com/production/cb-inspector-attestations-connector:latest
       ```
    
     !!! warning 
