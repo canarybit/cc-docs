@@ -45,6 +45,7 @@ extra_css:
 plugins:
   - search
   - tags
+  - glightbox
 
 markdown_extensions:
   - toc:
@@ -103,8 +104,8 @@ nav:
       - 'Service Level Agreement': './legal/sla.md'
       - 'NFR License': './legal/nfr.md'
 
-  - 'Reference Architectures':
-      - 'OpenStack Intel-TDX': 'references/openstack-intel-tdx.md'
+  - 'Integration Guides':
+      - 'Attest Confidential VMs on OpenStack and Intel TDX': 'references/openstack-intel-tdx.md'
 
   - . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . : []
 
