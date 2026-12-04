@@ -104,8 +104,8 @@ nav:
       - 'Service Level Agreement': './legal/sla.md'
       - 'NFR License': './legal/nfr.md'
 
-  #- 'Integration Guides':
-  #    - 'Attest Confidential VMs on OpenStack and Intel TDX': 'references/openstack-intel-tdx.md'
+  - 'Integration Guides':
+      - 'Attest Confidential VMs on OpenStack and Intel TDX': 'integration-guides/openstack-intel-tdx.md'
 
   - . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . : []
 

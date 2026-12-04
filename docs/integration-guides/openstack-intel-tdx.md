@@ -21,7 +21,7 @@ The result is a different trust model: rather than trusting the infrastructure o
 This guide describes how CanaryBit solutions allow end-users to create and verify security and privacy of a Confidential Computing based environment deployed on OpenStack and Intel TDX hardware. 
 Through [CanaryBit Inspector](/products/inspector.md) Remote Attestation mechanism, a workload can cryptographically prove that it is running on genuine TEE hardware (e.g. Intel TDX), in an expected configuration.
 
-<br>![OpenStack Intel TDX Architecture Overview](/img/openstack-intel-tdx-architecture.svg)
+<br>![OpenStack Intel TDX Architecture Overview](/img/inspector-openstack-intel-tdx-architecture.png)
 
 ## The relevant OpenStack components
 
