@@ -1,25 +1,25 @@
 # Attest Intel TDX-based Confidential VMs on OpenStack
 
 !!! note
-    CanaryBit is the [solo contributor](https://blueprints.launchpad.net/nova/+spec/intel-tdx-libvirt-support) to Intel TDX support enablement in OpenStack 2026.2 (Hibiscus).
+    CanaryBit is the [main contributor](https://blueprints.launchpad.net/nova/+spec/intel-tdx-libvirt-support){target=_blank} to Intel TDX support enablement in OpenStack 2026.2 (Hibiscus).
 
 ## Requirements
 
-- [OpenStack 2026.2 (Hibisus)](https://docs.openstack.org/nova/2026.2/admin/tdx.html), or later
+- [OpenStack 2026.2 (Hibisus)](https://docs.openstack.org/nova/2026.2/admin/tdx.html){target=_blank}, or later
 - Intel Trust Domain Extension (Intel TDX) 5th gen "Emerald Rapids", or later
 - Confidential Computing capability enabled in the [host BIOS](/requirements/host/#intel-tdx)
 - A CanaryBit account
 
 ## Introduction
-[Confidential Computing]() enables data protection data in use. It does this with a hardware-based Trusted Execution Environment (TEE) built into the processor, which keeps a workload’s memory and execution state isolated from everything else on the system.
+[Confidential Computing](https://www.canarybit.eu/what-is-confidential-computing/){target=_blank} enables data protection data in use. It does this with a hardware-based Trusted Execution Environment (TEE) built into the processor, which keeps a workload’s memory and execution state isolated from everything else on the system.
 The result is a different trust model: rather than trusting the infrastructure operator to behave, you trust the silicon and verify it! 
 
-[Intel Trust Domain Extensions (Intel TDX)]() technology provides a hardware-based Trusted Execution Environment (TEE) that deploys isolated virtual machines - termed Trust Domains (TDs) - preventing read/write access from the hypervisor, host OS, and privileged host administrators. 
+[Intel Trust Domain Extensions (Intel TDX)](https://www.intel.com/content/www/us/en/products/details/processors/xeon/features/trust-domain-extensions.html){target=_blank} technology provides a hardware-based Trusted Execution Environment (TEE) that deploys isolated virtual machines - termed Trust Domains (TDs) - preventing read/write access from the hypervisor, host OS, and privileged host administrators. 
 
-[OpenStack]() is an open-source cloud platform that turns pools of compute, storage, and networking hardware into a self-service cloud, managed through APIs and a dashboard. It is built from a family of cooperating services, each responsible for one slice of the infrastructure, which together let an organization run its own cloud on its own machines.
+[OpenStack](https://www.openstack.org) is an open-source cloud platform that turns pools of compute, storage, and networking hardware into a self-service cloud, managed through APIs and a dashboard. It is built from a family of cooperating services, each responsible for one slice of the infrastructure, which together let an organization run its own cloud on its own machines.
 
 This guide describes how CanaryBit solutions allow end-users to create and verify security and privacy of a Confidential Computing based environment deployed on OpenStack and Intel TDX hardware. 
-Through [CanaryBit Inspector](/products/inspector.md) Remote Attestation mechanism, a workload can cryptographically prove that it is running on genuine TEE hardware (e.g. Intel TDX), in an expected configuration.
+Through [CanaryBit Inspector](/products/inspector.md){target=_blank} Remote Attestation mechanism, a workload can cryptographically prove that it is running on genuine TEE hardware (e.g. Intel TDX), in an expected configuration.
 
 <br>![OpenStack Intel TDX Architecture Overview](/img/inspector-openstack-intel-tdx-architecture.png)
 
@@ -33,14 +33,14 @@ The _Controller_ is the brain on the entire deployment and outside communication
 
 ### Compute Node
 
-The _Compute_ node in itself consists of a handful of components. With every Compute node deployment of OpenStack comes the main driver Libvirt, which in turn comes with QEMU which both depend on the Kernel Virtual Machine (KVM) from the Linux Kernel. This is the core virtualization stack that is leveraged and what actually creates the instance. 
+The _Compute_ node in itself consists of a handful of components. With every Compute node deployment of OpenStack comes the main driver Libvirt, which in turn comes with QEMU which both depend on the Kernel Virtual Machine (KVM) from the Linux Kernel. This is the core virtualization stack that is leveraged and what actually creates the VM instance. 
 
 !!! note 
-    The life cycle management of these instances can be managed by [OpenStack API]() or [CanaryBit Tower]().
+    Instance life cycle management can be managed by [CanaryBit Tower](/products/tower) or [OpenStack API](https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/compute/v2/index.html){target=_blank}.
 
 #### Trust Domain launch with Nova
 
-[Nova](https://docs.openstack.org/nova/2026.2/admin/tdx.html), the OpenStack compute service, creates and orchestrates instances across a wide range of platforms. It hands the hands-on work to Libvirt, which creates and manages resources. Libvirt in turn drives QEMU, which emulates the interfaces a guest expects, and QEMU relies on the Linux kernel’s KVM as the hypervisor underneath. OpenStack weaves these layers into a fully managed cloud service, one that can stretch across far more machines than a typical standalone deployment.
+[Nova](https://docs.openstack.org/nova/2026.2/admin/tdx.html){target=_blank}, the OpenStack compute service, creates and orchestrates instances across a wide range of platforms. It hands the hands-on work to Libvirt, which creates and manages resources. Libvirt in turn drives QEMU, which emulates the interfaces a guest expects, and QEMU relies on the Linux kernel’s KVM as the hypervisor underneath. OpenStack weaves these layers into a fully managed cloud service, one that can stretch across far more machines than a typical standalone deployment.
 
 <br>![OpenStack Virtualisation Stack](/img/openstack-stack-simple.png)
 
@@ -67,21 +67,27 @@ From OpenStack 2026.2 (Hibiscus), Nova has the new capability to **launch and ma
     3. Create an OS image with the following required params:
 
     ```commandline
-    hw_mem_encryption=true              // TBC
-    hw_mem_encryption_model=intel-tdx   // TBC
+    hw_mem_encryption=true
+    hw_mem_encryption_model=intel-tdx
+    hw_firmware_type=uefi
+    hw_machine_type=q35
     hw_firmware_stateless=True
     hw_video_model=none 
     ```
 
-    Follow the official OpenStack documentation on [how-to](https://docs.openstack.org/nova/latest/admin/tdx.html#configuring-a-flavor-or-image).
+    For alternative configurations, follow the official OpenStack documentation on [how-to](https://docs.openstack.org/nova/latest/admin/tdx.html#configuring-a-flavor-or-image).
 
 #### Intel Quote Generation Service (QGS)
 
-In addition to the regular deployment of an OpenStack Compute node the [Intel Quote Generation Service (QGS)](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/05/host_os_setup/#install-qgs){target=_blank} is required. The service runs on the host and communicates with the hardware and the [Intel Provisioning Certification Service (PCS)]() for Quote generation, used for remote attestation.
+In addition to the regular deployment of an OpenStack Compute node the [Intel Quote Generation Service (QGS)](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#intel-tdx-quote-generation-and-quote-verification-collateral){target=_blank} is required. The service runs on the host and communicates with the hardware and the [Intel Provisioning Certification Service (PCS)](https://api.portal.trustedservices.intel.com/provisioning-certification){target=_blank} for Quote generation, used for remote attestation.
+
+!!! note
+
+    Intel PCS **enforces rate limiting** on all requests. For a production-ready deployment, the [Intel Provisioning Certification Caching Service (PCCS) must be deployed](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#provisioning-certificate-caching-service-pccs) on the infrastructure provider side whilst [CanaryBit Inspector Caching Service (CBCS)](/products/inspector) is part of CanaryBit Inspector deployment.
 
 !!! success "Checklist"
 
-    As an **OpenStack operator**, follow the [official documentation to install the Intel QGS]() on every OpenStack Compute node where Trust Domains will be launched.
+    As an **OpenStack operator**, follow the [official documentation to install the Intel QGS](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/05/host_os_setup/#install-qgs){target=_blank} on every OpenStack Compute node where Trust Domains will be launched. QGS must point to an Intel PCCS instance.
 
 ### Limitations
 
@@ -169,7 +175,7 @@ Once CanaryBit Inspector _Verifier_ server gets a request from a legit _Attester
 
 At the end of the verification, Inspector confirms with cryptographic proof that the environment is in fact an authentic Intel TDX deployment and thus the **confidentiality and integrity guarantees hold over time**.
 
-The final report of the extended verification is presented to the end-user via the Inspector dashboard and a successful verification result can be used for further service requests, e.g. open a connection to a Data Lake, Registry, KMS or other systems.
+The final report of the extended verification is presented to the end-user via the Inspector dashboard and a successful verification result can be used for further service requests, e.g. open a connection to a Data Lake, Registry, Key Management System (KMS) or other systems.
 
 ### Dashboard
 
@@ -179,7 +185,7 @@ It enables fine-grained auditing of the deployments which can be used to **enfor
 
 All in all it gives the assurance that a deployed instance is in the desired configuration and state that cannot be tampered with.
 
-![OpenStack Virtualisation Stack](/img/inspector-dashboard-simple.png){width="30%"}
+![OpenStack Virtualisation Stack](/img/inspector-dashboard-simple.png){:width="30%"}
 ![OpenStack Virtualisation Stack](/img/inspector-dashboard-intel-tdx-openstack-report.png){:width="30%"}
 ![OpenStack Virtualisation Stack](/img/inspector-dashboard-intel-tdx-vuln.png){:width="30%"}
 
