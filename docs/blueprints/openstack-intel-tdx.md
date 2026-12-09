@@ -8,7 +8,8 @@
 - [OpenStack 2026.2 (Hibisus)](https://docs.openstack.org/nova/2026.2/admin/tdx.html){target=_blank}, or later
 - Intel Trust Domain Extension (Intel TDX) 5th gen "Emerald Rapids", or later
 - Confidential Computing capability enabled in the [host BIOS](/requirements/host/#intel-tdx)
-- A CanaryBit account
+- Intel TDX platform registration ([How-to](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#platform-registration))
+- A CanaryBit account ([Register here](https://www.canarybit.eu/contact/))
 
 ## Introduction
 [Confidential Computing](https://www.canarybit.eu/what-is-confidential-computing/){target=_blank} enables data protection data in use. It does this with a hardware-based Trusted Execution Environment (TEE) built into the processor, which keeps a workload’s memory and execution state isolated from everything else on the system.
@@ -83,7 +84,10 @@ In addition to the regular deployment of an OpenStack Compute node the [Intel Qu
 
 !!! note
 
-    Intel PCS **enforces rate limiting** on all requests. For a production-ready deployment, the [Intel Provisioning Certification Caching Service (PCCS) must be deployed](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#provisioning-certificate-caching-service-pccs) on the infrastructure provider side whilst [CanaryBit Inspector Caching Service (CBCS)](/products/inspector) is part of CanaryBit Inspector deployment.
+    Intel PCS **enforces rate limiting** on all requests. 
+
+    For a **production-ready deployment**, the [Intel Provisioning Certification Caching Service (PCCS) must be deployed](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#provisioning-certificate-caching-service-pccs) on the infrastructure provider side whilst [CanaryBit Inspector Caching Service (CBCS)](/products/inspector) is part of CanaryBit Inspector deployment. 
+    However, the Intel Provisioning Certification Caching Service (PCCS) doesn't need necessarely to be deployed on the infrastructure provider side. It can deployed anywhere as long as the QGS has access to it.
 
 !!! success "Checklist"
 
@@ -214,7 +218,3 @@ Sensitive data can then be processed, and proprietary algorithms or AI models ca
 In this model, the OpenStack-based cloud provider becomes the untrusted compute provider, with trust required only between the hardware provider (Intel) and the end-user controlling the (extended) Remote Attestation mechanisms (CanaryBit Inspector)
 
 **Ensurances backed by Intel TDX hardware encryption and constantly verified by CanaryBit Inspector!**
-
-## Want to know more?
-
-Contact us at [hi@canarybit.eu](mailto:hi@canarybit.eu)
