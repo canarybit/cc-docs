@@ -1,0 +1,2166 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="CanaryBit Confidential Cloud is a digital infrastructure security suite for Businesses and Public Authorities that are willing to collaborate with sensitive data and algorithms, and in need of a hardware-encrypted execution environment protected from unauthorized access.">
+      
+      
+        <meta name="author" content="Canary Bit AB">
+      
+      
+        <link rel="canonical" href="https://docs.confidentialcloud.io/blueprints/openstack-intel-tdx/">
+      
+      
+        <link rel="prev" href="../../legal/nfr/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Attest Confidential VMs on OpenStack and Intel TDX - CanaryBit Confidential Cloud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/canarybit.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="canarybit" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#attest-intel-tdx-based-confidential-vms-on-openstack" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CanaryBit Confidential Cloud" class="md-header__button md-logo" aria-label="CanaryBit Confidential Cloud" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CanaryBit Confidential Cloud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Attest Confidential VMs on OpenStack and Intel TDX
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="canarybit" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-hidden="true" type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CanaryBit Confidential Cloud" class="md-nav__button md-logo" aria-label="CanaryBit Confidential Cloud" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    CanaryBit Confidential Cloud
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidential Cloud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requirements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/virtual-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/containers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Products
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Products
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/inspector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    INSPECTOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TOWER
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/surveyor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SURVEYOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CanaryBit CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/siem-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playground
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardening
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hardening
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMD SEV-SNP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AMD SEV-SNP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardening/snp/guest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guest Level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardening/snp/host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host Level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3">
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intel TDX
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intel TDX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardening/tdx/guest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guest Level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardening/tdx/host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host Level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legal
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Legal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../legal/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms &amp; Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../legal/sla/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Level Agreement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../legal/nfr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NFR License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solution Blueprints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Solution Blueprints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attest Confidential VMs on OpenStack and Intel TDX
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attest Confidential VMs on OpenStack and Intel TDX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-relevant-openstack-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The relevant OpenStack components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The relevant OpenStack components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compute-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compute Node
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compute Node">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trust-domain-launch-with-nova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust Domain launch with Nova
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-quote-generation-service-qgs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel Quote Generation Service (QGS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automated-cvm-deployment-with-canarybit-tower" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated CVM deployment with CanaryBit Tower
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extended-attestation-with-canarybit-inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended Attestation with CanaryBit Inspector
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extended Attestation with CanaryBit Inspector">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attester-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attester client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifier server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compliance-sovereignty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance &amp; Sovereignty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://inspector.confidentialcloud.io/" target="_blank" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sign in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://www.canarybit.eu/contact" target="_blank" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact Support ⧉
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-relevant-openstack-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The relevant OpenStack components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The relevant OpenStack components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compute-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compute Node
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compute Node">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trust-domain-launch-with-nova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust Domain launch with Nova
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-quote-generation-service-qgs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intel Quote Generation Service (QGS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automated-cvm-deployment-with-canarybit-tower" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated CVM deployment with CanaryBit Tower
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extended-attestation-with-canarybit-inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended Attestation with CanaryBit Inspector
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extended Attestation with CanaryBit Inspector">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attester-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attester client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifier server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compliance-sovereignty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance &amp; Sovereignty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Welcome!
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Solution Blueprints
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="attest-intel-tdx-based-confidential-vms-on-openstack">Attest Intel TDX-based Confidential VMs on OpenStack<a class="headerlink" href="#attest-intel-tdx-based-confidential-vms-on-openstack" title="Permanent link">¶️</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>CanaryBit is the <a href="https://blueprints.launchpad.net/nova/+spec/intel-tdx-libvirt-support" target="_blank">main contributor</a> to Intel TDX support enablement in OpenStack 2026.2 (Hibiscus).</p>
+</div>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">¶️</a></h2>
+<ul>
+<li><a href="https://docs.openstack.org/nova/2026.2/admin/tdx.html" target="_blank">OpenStack 2026.2 (Hibisus)</a>, or later</li>
+<li>Intel Trust Domain Extension (Intel TDX) 5th gen "Emerald Rapids", or later</li>
+<li>Confidential Computing capability enabled in the <a href="/requirements/host/#intel-tdx">host BIOS</a></li>
+<li>Intel TDX platform <a href="https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#platform-registration">registration</a></li>
+<li>A CanaryBit <a href="https://www.canarybit.eu/contact/">account</a></li>
+</ul>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">¶️</a></h2>
+<p><a href="https://www.canarybit.eu/what-is-confidential-computing/" target="_blank">Confidential Computing</a> enables data protection data in use. It does this with a hardware-based Trusted Execution Environment (TEE) built into the processor, which keeps a workload’s memory and execution state isolated from everything else on the system.
+The result is a different trust model: rather than trusting the infrastructure operator to behave, you trust the silicon and verify it! </p>
+<p><a href="https://www.intel.com/content/www/us/en/products/details/processors/xeon/features/trust-domain-extensions.html" target="_blank">Intel Trust Domain Extensions (Intel TDX)</a> technology provides a hardware-based Trusted Execution Environment (TEE) that deploys isolated virtual machines - termed Trust Domains (TDs) - preventing read/write access from the hypervisor, host OS, and privileged host administrators. </p>
+<p><a href="https://www.openstack.org">OpenStack</a> is an open-source cloud platform that turns pools of compute, storage, and networking hardware into a self-service cloud, managed through APIs and a dashboard. It is built from a family of cooperating services, each responsible for one slice of the infrastructure, which together let an organization run its own cloud on its own machines.</p>
+<p>This guide describes how CanaryBit solutions allow end-users to create and verify security and privacy of a Confidential Computing based environment deployed on OpenStack and Intel TDX hardware. 
+Through <a href="/products/inspector.md" target="_blank">CanaryBit Inspector</a> Remote Attestation mechanism, a workload can cryptographically prove that it is running on genuine TEE hardware (e.g. Intel TDX), in an expected configuration.</p>
+<p><br><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/img/inspector-openstack-intel-tdx-architecture.png" data-desc-position="bottom"><img alt="OpenStack Intel TDX Architecture Overview" src="/img/inspector-openstack-intel-tdx-architecture.png"></a></p>
+<h2 id="the-relevant-openstack-components">The relevant OpenStack components<a class="headerlink" href="#the-relevant-openstack-components" title="Permanent link">¶️</a></h2>
+<p>Upon a deployment of the required OpenStack version, the following components provide support for Confidential Computing. </p>
+<h3 id="controller">Controller<a class="headerlink" href="#controller" title="Permanent link">¶️</a></h3>
+<p>The <em>Controller</em> is the brain on the entire deployment and outside communication goes via it. Internal APIs are then used to communicate with the <em>Compute</em> nodes that actually enable the creation of compute resources. </p>
+<h3 id="compute-node">Compute Node<a class="headerlink" href="#compute-node" title="Permanent link">¶️</a></h3>
+<p>The <em>Compute</em> node in itself consists of a handful of components. With every Compute node deployment of OpenStack comes the main driver Libvirt, which in turn comes with QEMU which both depend on the Kernel Virtual Machine (KVM) from the Linux Kernel. This is the core virtualization stack that is leveraged and what actually creates the VM instance. </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Instance life cycle management can be managed by <a href="/products/tower">CanaryBit Tower</a> or <a href="https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/compute/v2/index.html" target="_blank">OpenStack API</a>.</p>
+</div>
+<h4 id="trust-domain-launch-with-nova">Trust Domain launch with Nova<a class="headerlink" href="#trust-domain-launch-with-nova" title="Permanent link">¶️</a></h4>
+<p><a href="https://docs.openstack.org/nova/2026.2/admin/tdx.html" target="_blank">Nova</a>, the OpenStack compute service, creates and orchestrates instances across a wide range of platforms. It hands the hands-on work to Libvirt, which creates and manages resources. Libvirt in turn drives QEMU, which emulates the interfaces a guest expects, and QEMU relies on the Linux kernel’s KVM as the hypervisor underneath. OpenStack weaves these layers into a fully managed cloud service, one that can stretch across far more machines than a typical standalone deployment.</p>
+<p><br><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/img/openstack-stack-simple.png" data-desc-position="bottom"><img alt="OpenStack Virtualisation Stack" src="/img/openstack-stack-simple.png"></a></p>
+<p>From OpenStack 2026.2 (Hibiscus), Nova has the new capability to <strong>launch and manage Trust Domains (TDs)</strong>.</p>
+<div class="admonition success">
+<p class="admonition-title">Checklist</p>
+<p>As an <strong>OpenStack operator</strong>, the following <em>default</em> configuration is required:</p>
+<ol>
+<li>Enable <code>host-passthrough</code> in Nova config: </li>
+</ol>
+<div class="highlight"><pre><span></span><code>[libvirt]
+cpu_mode = host-passthrough
+</code></pre></div>
+<ol>
+<li>Create a new TDX VM flavor with memory encryption enabled:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>hw:mem_encryption=true 
+hw:mem_encryption_model=intel-tdx
+</code></pre></div>
+<ol>
+<li>Create an OS image with the following required params:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>hw_mem_encryption=true
+hw_mem_encryption_model=intel-tdx
+hw_firmware_type=uefi
+hw_machine_type=q35
+hw_firmware_stateless=True
+hw_video_model=none 
+</code></pre></div>
+<p>For alternative configurations, follow the official OpenStack documentation on <a href="https://docs.openstack.org/nova/latest/admin/tdx.html#configuring-a-flavor-or-image">how-to</a>.</p>
+</div>
+<h4 id="intel-quote-generation-service-qgs">Intel Quote Generation Service (QGS)<a class="headerlink" href="#intel-quote-generation-service-qgs" title="Permanent link">¶️</a></h4>
+<p>In addition to the regular deployment of an OpenStack Compute node the <a href="https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#intel-tdx-quote-generation-and-quote-verification-collateral" target="_blank">Intel Quote Generation Service (QGS)</a> is required. The service runs on the host and communicates with the hardware and the <a href="https://api.portal.trustedservices.intel.com/provisioning-certification" target="_blank">Intel Provisioning Certification Service (PCS)</a> for Quote generation, used for remote attestation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Intel PCS <strong>enforces rate limiting</strong> on all requests. </p>
+<p>For a <strong>production-ready deployment</strong>, the <a href="https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#provisioning-certificate-caching-service-pccs">Intel Provisioning Certification Caching Service (PCCS) must be deployed</a> on the infrastructure provider side whilst <a href="/products/inspector">CanaryBit Inspector Caching Service (CBCS)</a> is part of CanaryBit Inspector deployment. 
+However, the Intel Provisioning Certification Caching Service (PCCS) doesn't need necessarely to be deployed on the infrastructure provider side. It can deployed anywhere as long as the QGS has access to it.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Checklist</p>
+<p>As an <strong>OpenStack operator</strong>, follow the <a href="https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/05/host_os_setup/#install-qgs" target="_blank">official documentation to install the Intel QGS</a> on every OpenStack Compute node where Trust Domains will be launched. QGS must point to an Intel PCCS instance.</p>
+</div>
+<h3 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶️</a></h3>
+<p>For information about the current limitations, please read the official <a href="https://docs.openstack.org/nova/latest/admin/tdx.html#limitations" target="_blank">OpenStack Nova project documentation</a>.</p>
+<h2 id="automated-cvm-deployment-with-canarybit-tower">Automated CVM deployment with CanaryBit Tower<a class="headerlink" href="#automated-cvm-deployment-with-canarybit-tower" title="Permanent link">¶️</a></h2>
+<div class="admonition success">
+<p class="admonition-title">Checklist</p>
+<p>As an <strong>end user</strong> - independently of your preferred CVM deployment approach - an <strong>Intel TDX-specific VM Flavor and OS image must be available to you</strong>. If not, please contact your Cloud provider and ask to configure them using the steps described in the <a href="#trust-domain-launch-with-nova">checklist for the OpenStack Operator</a> .</p>
+</div>
+<p>A Confidential VM instance can be <strong>automatically</strong> created &amp; attested with <a href="/products/tower">CanaryBit Tower</a> instead of using the OpenStack CLI <a href="https://docs.openstack.org/python-openstackclient/yoga/cli/command-objects/server.html#server-create" target="_blank">standard</a> approach.</p>
+<p>CanaryBit Tower is an infrastructure-agnostic CVM orchestrator that builds on Terraform modules to provide Infrastructure as Code (IaC) capabilities for the creation of Truested Execution Environments (TEEs).
+It communicates with the infrastructure provider APIs to create a Confidential VM instance backed by hardware with Confidential Computing capability. </p>
+<div class="admonition example">
+<p class="admonition-title">Example - CanaryBit Tower Module</p>
+<div class="highlight"><pre><span></span><code>// =====================
+//  Confidential VM (CVM)
+// =====================
+
+module "confidential-vm" {
+  ...
+
+  cb_username = var.cb_username
+  cb_password = var.cb_password
+
+  // Confidential VM
+  count             = var.n_of_cvm
+  cvm_name          = "demo-cvm-${count.index}"
+  cvm_network       = "private"
+  cvm_image_id      = &lt;IMAGE_ID&gt;   // OS Image ID for Intel TDX
+  cvm_flavor_id     = &lt;FLAVOR_ID&gt;  // Flavor ID for Intel TDX
+  cvm_platform = {
+    cpu = "tdx"
+  }
+
+  remote_attestation = {
+    custom_policy_file = "./my-policy.rego"
+    frequency = "daily"
+  }
+
+  external_network = "public"
+}
+</code></pre></div>
+</div>
+<p>Once CanaryBit Tower configuration is applied, it:</p>
+<ol>
+<li>validates the Confidential VM configuration specification;</li>
+<li>performs the necessary API calls to OpenStack and instructs the <em>Controller</em> to provision and control the new instance;</li>
+<li>automatically injects an auditable <em>cloud-init</em> configuration with the necessary CVM requirements for remote attestation, such as software updates, installation of the <strong>CanaryBit Inspector client</strong> (see <a href="#the-attester-client">"Attester client"</a> Section), configuration for <strong>recurrent attestations</strong>, and more.</li>
+</ol>
+<p>In a few minutes, the Confidential VM is created and validated by CanaryBit Inspector.</p>
+<h2 id="extended-attestation-with-canarybit-inspector">Extended Attestation with CanaryBit Inspector<a class="headerlink" href="#extended-attestation-with-canarybit-inspector" title="Permanent link">¶️</a></h2>
+<p>Confidential Computing Remote attestation follows two simple steps: </p>
+<ol>
+<li>Attest</li>
+<li>Verify</li>
+</ol>
+<p>CanaryBit Inspector <strong>extends the verification steps</strong> to the entire technology stack defining your system, from the hardware to the application layer. </p>
+<h3 id="attester-client">Attester client<a class="headerlink" href="#attester-client" title="Permanent link">¶️</a></h3>
+<p>The first part is when evidence is gathered from the hardware. 
+This is where the hardware provides a cryptographically valid report of its state including hardware keys that prove the origin and authenticity of the environment; this is what builds the hardware root of trust. For Intel TDX the validation goes via the Intel Quote Generation Service (Intel QGS) which communicates with the hardware to create the evidence and additionally adds the <em>quote</em> needed for it to be remotely verified. This is done by communicating from the instance over an <em>unix</em> socket. </p>
+<p>The second part is when additional metadata is collected from the instance to further build on the hardware root of trust.
+This additional data can then be used to determine if the correct configuration was applied, what hypervisor it is running on, what operating system is running, what IP it has and so on.</p>
+<p>The third part is when optional policies are passed by the Attester client to enforce specific expectations of the status of entire technology stack that defines the processing environment. </p>
+<p>In conclusion, CanaryBit Inspector client (<em>Attester</em>) gathers <strong>both the hardware evidence and additional metadata</strong> and sends it over to CanaryBit Inspector server (<em>Verifier</em>) for final verification according to the provided custom policy (if provided).</p>
+<h3 id="verifier-server">Verifier server<a class="headerlink" href="#verifier-server" title="Permanent link">¶️</a></h3>
+<p>Once CanaryBit Inspector <em>Verifier</em> server gets a request from a legit <em>Attester</em>, it validates: </p>
+<ol>
+<li>Nonce (request freshness)</li>
+<li>Report format</li>
+<li>Claims</li>
+<li>Verifier policy (default or custom minimum requirements)</li>
+<li>Custom policy (if provided, against any collected information.</li>
+</ol>
+<p>At the end of the verification, Inspector confirms with cryptographic proof that the environment is in fact an authentic Intel TDX deployment and thus the <strong>confidentiality and integrity guarantees hold over time</strong>.</p>
+<p>The final report of the extended verification is presented to the end-user via the Inspector dashboard and a successful verification result can be used for further service requests, e.g. open a connection to a Data Lake, Registry, Key Management System (KMS) or other systems.</p>
+<h3 id="dashboard">Dashboard<a class="headerlink" href="#dashboard" title="Permanent link">¶️</a></h3>
+<p>Through its dashboard, it further improves the integrity and hardening of the environment by enabling <strong>vulnerability scanning</strong>, rooted in the same trust given by Intel TDX.</p>
+<p>It enables fine-grained auditing of the deployments which can be used to <strong>enforce compliance and custom policies</strong>.</p>
+<p>All in all it gives the assurance that a deployed instance is in the desired configuration and state that cannot be tampered with.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/img/inspector-dashboard-simple.png" data-desc-position="bottom"><img alt="OpenStack Virtualisation Stack" src="/img/inspector-dashboard-simple.png" width="30%"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/img/inspector-dashboard-intel-tdx-openstack-report.png" data-desc-position="bottom"><img alt="OpenStack Virtualisation Stack" src="/img/inspector-dashboard-intel-tdx-openstack-report.png" width="30%"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/img/inspector-dashboard-intel-tdx-vuln.png" data-desc-position="bottom"><img alt="OpenStack Virtualisation Stack" src="/img/inspector-dashboard-intel-tdx-vuln.png" width="30%"></a></p>
+<h3 id="compliance-sovereignty">Compliance &amp; Sovereignty<a class="headerlink" href="#compliance-sovereignty" title="Permanent link">¶️</a></h3>
+<p>CanaryBit Inspector can be deployed in different ways: </p>
+<ul>
+<li>under the OpenStack provider control, as part the OpenStack deployment;</li>
+<li>under your control, locally alongside the CVM instance;</li>
+<li>under your control, remotely <em>(recommended)</em></li>
+</ul>
+<p>As long as the instance can communicate with CanaryBit Inspector, there are no technical limitations despite architectural requirements. </p>
+<p>However, the deployment model has an impact on the regulatory and compliance aspects that need to be considered when deploying TEEs for sensitive data analysis.</p>
+<div class="admonition tip">
+<p class="admonition-title">EU Regulations &amp; Compliance</p>
+<p>CanaryBit went through a legal regulatory sandbox with Swedish Authority for Data Protection (IMY). The <a href="https://www.imy.se/en/publications/betrodda-exekveringsmiljoer-for-uppkopplade-fordon/">published final report</a> highlighted that the Verifier (CanaryBit Inspector) used for the remote attestation must be owned - or at least trusted - by the same party that deploys the instance, thus <strong>separating it from the infrastructure provider.</strong></p>
+</div>
+<h2 id="use-cases">Use Cases<a class="headerlink" href="#use-cases" title="Permanent link">¶️</a></h2>
+<p>Once deployed and attested, a CVM instance is confirmed to use memory encryption backed by Intel TDX, and evidence of it is available through CanaryBit Inspector. </p>
+<p>Sensitive data can then be processed, and proprietary algorithms or AI models can be used inside the instance without concerns of the infrastructure provider getting access to it. </p>
+<p>In this model, the OpenStack-based cloud provider becomes the untrusted compute provider, with trust required only between the hardware provider (Intel) and the end-user controlling the (extended) Remote Attestation mechanisms (CanaryBit Inspector)</p>
+<p><strong>Ensurances backed by Intel TDX hardware encryption and constantly verified by CanaryBit Inspector!</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../../legal/nfr/" class="md-footer__link md-footer__link--prev" aria-label="Previous: NFR License">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                NFR License
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <iframe src="https://status.confidentialcloud.io/embed-badges/live-status?align=start&amp;background-light=f5f5f5&amp;text-light=000000&amp;background-dark=171717&amp;text-dark=ffffff" width="190" height="30" loading="lazy" frameborder="0" scrolling="no" style="color-scheme: light dark;"></iframe> <br> Copyright © <a href="https://www.canarybit.eu" target="_blank">Canary Bit AB</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.canarybit.eu" target="_blank" rel="noopener" title="www.canarybit.eu" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/company/canarybit/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.footer", "tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
