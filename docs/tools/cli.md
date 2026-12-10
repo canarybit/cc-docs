@@ -33,11 +33,11 @@ where `[VERSION]` is the `cb` version and `[OS_TARGET]` is one of the following 
 
 !!! Example
     ```
-    $ curl -s "https://canarybit-public-binaries.s3.amazonaws.com/?prefix=cb-cli/" | grep -oE '<Key>[^<]+</Key>' | sed -E 's/<\/?Key>//g' | awk -F'/' 'NF>2 {print $2}' | sort -u | awk '{printf "  📁  %s\n", $0}'
-      📁  0.2.4
-      📁  0.2.5
-      📁  0.2.6
-      📁  0.3.0
+    $ curl -s "https://canarybit-public-binaries.s3.amazonaws.com/?prefix=cb-cli/" | grep -oE '<Key>[^<]+</Key>' | sed -E 's/<\/?Key>//g' | awk -F'/' 'NF>2 {print $2}' | sort -u | awk '{printf "%s\n", $0}'
+      0.2.4
+      0.2.5
+      0.2.6
+      0.3.0
     
     $ curl -fsSL https://canarybit-public-binaries.s3.eu-west-1.amazonaws.com/cb-cli/0.3.0/cb-cli-linux-x64 -o cb
     ```
