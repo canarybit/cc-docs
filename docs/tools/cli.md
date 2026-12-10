@@ -15,7 +15,7 @@ The CanaryBit Command-Line Interface (CLI) is a cross-platform command-line tool
 List all available versions:
 
 ``` 
-$ curl -s "https://canarybit-public-binaries.s3.amazonaws.com/?prefix=cb-cli/" | grep -oE '<Key>[^<]+</Key>' | sed -E 's/<\/?Key>//g' | awk -F'/' 'NF>2 {print $2}' | sort -u | awk '{printf "  📁  %s\n", $0}'
+$ curl -s "https://canarybit-public-binaries.s3.amazonaws.com/?prefix=cb-cli/" | grep -oE '<Key>[^<]+</Key>' | sed -E 's/<\/?Key>//g' | awk -F'/' 'NF>2 {print $2}' | sort -u | awk '{printf "%s\n", $0}'
 ```
 
 Download the binary from CanaryBit's S3 public bucket:
