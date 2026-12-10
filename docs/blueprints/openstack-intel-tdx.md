@@ -8,8 +8,8 @@
 - [OpenStack 2026.2 (Hibisus)](https://docs.openstack.org/nova/2026.2/admin/tdx.html){target=_blank}, or later
 - Intel Trust Domain Extension (Intel TDX) 5th gen "Emerald Rapids", or later
 - Confidential Computing capability enabled in the [host BIOS](/requirements/host/#intel-tdx)
-- Intel TDX platform registration ([How-to](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#platform-registration))
-- A CanaryBit account ([Register here](https://www.canarybit.eu/contact/))
+- Intel TDX platform [registration](https://cc-enabling.trustedservices.intel.com/intel-tdx-enabling-guide/02/infrastructure_setup/#platform-registration)
+- A CanaryBit [account](https://www.canarybit.eu/contact/)
 
 ## Introduction
 [Confidential Computing](https://www.canarybit.eu/what-is-confidential-computing/){target=_blank} enables data protection data in use. It does this with a hardware-based Trusted Execution Environment (TEE) built into the processor, which keeps a workload’s memory and execution state isolated from everything else on the system.
