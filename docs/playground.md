@@ -66,7 +66,7 @@ The verification of your Confidential environment is triggered **automatically**
 
     2. Authenticate and retrieve your CanaryBit Inspector token (`$CBTOKEN`):
     ```
-    cb login cbinspector
+    cb login cb-inspector-core
     ```
     The returned temporary token will be used by `cb-inspector-client` to communicate with CanaryBit Inspector. 
     
