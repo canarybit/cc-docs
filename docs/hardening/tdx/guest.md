@@ -161,7 +161,7 @@ Compiler transformations and CPU behavior can invalidate home-grown constant-tim
 Follow Intel's current [Trust Domain Security Guidance for Developers](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/best-practices/trusted-domain-security-guidance-for-developers.html) and the applicable software side-channel guidance.
 
 
-Note: For now in cbclient we use RSA [rust crypto library](https://github.com/RustCrypto/RSA) which is non-constant crypto algorithm and we should look for future patches that fix this issue.
+Note: For now in cb-inspector-client we use RSA [rust crypto library](https://github.com/RustCrypto/RSA) which is non-constant crypto algorithm and we should look for future patches that fix this issue.
 
 ## 10. Verify Intel TDX TCB recovery status
 
