@@ -185,28 +185,36 @@ The final report and additional insights are available for download on the Canar
 ## Licences
 
 ### CanaryBit 
-CanaryBit Inspector can be deployed on-prem, for internal use or offered as a service.
+CanaryBit issues different type of licenses for testing, private deployments, including reselling options.
 
 <div class="grid cards" markdown>
   <!-- https://squidfunk.github.io/mkdocs-material/reference/grids/#using-card-grids !-->
   
-  -   :material-play-pause:{ .lg .middle } __Trial__
+  -   :material-play-pause:{ .lg .middle } __Playground (Free Trial)__
 
       ---
 
-      Try CanaryBit Inspector and related products for **FREE** with our "Not For Resale (NFR)" licence.
+      Try CanaryBit Inspector via our [Playground](/playground) SaaS version for **FREE** for 1 month.
+
+      [Request access](https://www.canarybit.eu/contact/)
+
+  -   :material-test-tube:{ .lg .middle } __NFR Licence__
+
+      ---
+
+      Test CanaryBit Inspector and related products with our "Not For Resale (NFR)" licence.
 
       [Contact us!](https://www.canarybit.eu/contact/)
 
-  -   :material-office-building:{ .lg .middle } __Private__
+  -   :material-office-building:{ .lg .middle } __Private Licence__
 
       ---
       
-      Choose between *Basic*, *Standard* or *Enterprise* licence and get up to speed in minutes. 
+      Choose between *Standard*, *Premium* or *Advanced* licence and get up to speed in minutes. 
 
       [Contact us!](https://www.canarybit.eu/contact/)
 
-  -   :fontawesome-solid-shop:{ .lg .middle } __Reseller__
+  -   :fontawesome-solid-shop:{ .lg .middle } __Reseller Licence__
 
       ---
       
